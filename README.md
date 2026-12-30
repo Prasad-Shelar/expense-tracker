@@ -1,17 +1,9 @@
-# Expense Tracker
-
-React app with a demo login, dashboard, charts, budget, split expenses, dark mode and CSV export. Data is stored in your browser.
-
-    npm install
-    npm run dev
-
-
 # 💰 SpendWise: Expense Tracker
 
 A React app to track daily spending, set a monthly budget and split bills with friends.
 
 
-**Live demo:** [https://expense-trackerr-zeta.vercel.app/]
+**Live demo:** https://expense-trackerr-zeta.vercel.app/
 
 ![Dashboard](screenshot.png)
 
