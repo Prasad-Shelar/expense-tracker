@@ -10,7 +10,10 @@ React app with a demo login, dashboard, charts, budget, split expenses, dark mod
 
 A React app to track daily spending, set a monthly budget and split bills with friends.
 
+
 **Live demo:** [https://expense-trackerr-zeta.vercel.app/]
+
+![Dashboard](screenshot.png)
 
 ## Features
 - Sign up, log in and log out (demo login)
