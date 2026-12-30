@@ -1,8 +1,6 @@
 # Expense Tracker
 
-Add, edit and delete expenses, and see totals by category in a chart.
-Built with React, Vite and Recharts. Data is saved in your browser.
+React app with a demo login, dashboard, charts, budget, split expenses, dark mode and CSV export. Data is stored in your browser.
 
-## Run it
     npm install
     npm run dev

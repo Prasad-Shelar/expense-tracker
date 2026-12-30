@@ -1,19 +1,42 @@
+import { useState } from "react";
+import { categories, rupees } from "../storage";
+
 export default function ExpenseList({ expenses, onEdit, onDelete }) {
-  if (expenses.length === 0) return <p>No expenses yet. Add your first one above.</p>;
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("All");
+
+  const shown = expenses
+    .filter((e) => e.title.toLowerCase().includes(search.toLowerCase()))
+    .filter((e) => category === "All" || e.category === category)
+    .sort((a, b) => b.date.localeCompare(a.date));
+
+  function download() {
+    const rows = [["Date", "Title", "Category", "Amount"], ...shown.map((e) => [e.date, e.title, e.category, e.amount])];
+    const csv = rows.map((r) => r.map((v) => `"${String(v).replaceAll('"', '""')}"`).join(",")).join("\n");
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv" }));
+    link.download = "expenses.csv";
+    link.click();
+  }
 
   return (
-    <ul>
-      {expenses.map((e) => (
-        <li key={e.id}>
-          <div>
-            <strong>{e.title}</strong>
-            <small>{e.category}, {e.date}</small>
-          </div>
-          <span>₹{e.amount.toLocaleString("en-IN")}</span>
+    <div className="card">
+      <div className="row">
+        <input placeholder="🔍 Search" value={search} onChange={(e) => setSearch(e.target.value)} />
+        <select value={category} onChange={(e) => setCategory(e.target.value)}>
+          {["All", ...categories].map((c) => <option key={c}>{c}</option>)}
+        </select>
+        <button onClick={download}>Export CSV</button>
+      </div>
+      {shown.length === 0 && <p>No expenses to show.</p>}
+      {shown.map((e) => (
+        <div className="item" key={e.id}>
+          <span className="grow"><b>{e.title}</b><br /><small>{e.category}, {e.date.split("-").reverse().join("-")}</small></span>
+          <span>{rupees(e.amount)}</span>
           <button onClick={() => onEdit(e)}>Edit</button>
           <button className="danger" onClick={() => onDelete(e.id)}>Delete</button>
-        </li>
+        </div>
       ))}
-    </ul>
+    </div>
   );
 }

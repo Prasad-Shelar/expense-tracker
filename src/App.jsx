@@ -1,46 +1,18 @@
-import { useEffect, useState } from "react";
-import ExpenseForm from "./components/ExpenseForm";
-import ExpenseList from "./components/ExpenseList";
-import Summary from "./components/Summary";
-
-// Read saved expenses from the browser when the app starts
-function loadExpenses() {
-  try {
-    return JSON.parse(localStorage.getItem("expenses")) || [];
-  } catch {
-    return [];
-  }
-}
+import Login from "./components/Login";
+import Dashboard from "./components/Dashboard";
+import { useSaved } from "./storage";
 
 export default function App() {
-  const [expenses, setExpenses] = useState(loadExpenses);
-  const [editing, setEditing] = useState(null);
-
-  // Save every time the list changes
-  useEffect(() => {
-    localStorage.setItem("expenses", JSON.stringify(expenses));
-  }, [expenses]);
-
-  function saveExpense(expense) {
-    if (editing) {
-      setExpenses(expenses.map((e) => (e.id === expense.id ? expense : e)));
-      setEditing(null);
-    } else {
-      setExpenses([...expenses, { ...expense, id: crypto.randomUUID() }]);
-    }
-  }
-
-  function deleteExpense(id) {
-    setExpenses(expenses.filter((e) => e.id !== id));
-    if (editing?.id === id) setEditing(null);
-  }
+  const [user, setUser] = useSaved("currentUser", null);
+  const [dark, setDark] = useSaved("dark", false);
 
   return (
-    <main>
-      <h1>Expense Tracker</h1>
-      <ExpenseForm key={editing?.id ?? "new"} editing={editing} onSave={saveExpense} />
-      <Summary expenses={expenses} />
-      <ExpenseList expenses={expenses} onEdit={setEditing} onDelete={deleteExpense} />
-    </main>
+    <div className={dark ? "app dark" : "app"}>
+      {user ? (
+        <Dashboard key={user} user={user} dark={dark} setDark={setDark} onLogout={() => setUser(null)} />
+      ) : (
+        <Login onLogin={setUser} />
+      )}
+    </div>
   );
 }
